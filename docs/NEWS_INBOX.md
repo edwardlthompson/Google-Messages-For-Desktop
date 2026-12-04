@@ -47,3 +47,13 @@ A Cursor planning agent should review these items and fold the useful ones into 
 **News and updates**
 
 - Correction: the official [Electron schedule](https://releases.electronjs.org/schedule) now lists Electron 46 beta on Dec 3, 2026 and stable on Jan 5, 2027 (yesterday's notes said stable Dec 3); Electron 43 reaches EOL the same day, and 45 is supported until Apr 27, 2027. This repo still locks electron 42.11.18 (EOL since Oct 20); the open P1 board row "Upgrade Electron 42.11.18 to 45.5.0" remains the right fix, so no new task.
+
+## 2026-12-04
+
+**News and updates**
+
+- cross-spawn has a second Windows advisory ([GHSA-m6qr-m48x-3xhh](https://github.com/advisories/GHSA-m6qr-m48x-3xhh), CVE-2026-137198, Dec 4): since 7.0.4 the ReDoS fix stopped doubling backslashes before a closing quote, so an argument ending in two or more backslashes (an ordinary directory path like `C:\some\dir\\`) can swallow or split the following arguments when a command runs through `cmd.exe`, which includes every npm `.bin` shim. Fixed in 7.1.0 / 6.0.7. electron/package-lock.json has cross-spawn 7.0.6, used only by build tooling (electron-builder's builder-util, cross-env, webpack-cli, @malept/cross-spawn-promise), so the exposure is Windows packaging runs, not the shipped app.
+
+**Tasks for the planning agent**
+
+- [ ] Add `"cross-spawn": ">=7.1.0"` to the existing `overrides` in electron/package.json and refresh the lockfile — 7.0.6 mangles backslash-terminated arguments passed through `cmd.exe` during Windows packaging, and every dependent asks for ^7.0.1 or ^7.0.6, so 7.1.x fits. Label: `[AGENT]` · Priority: P3 · https://github.com/advisories/GHSA-m6qr-m48x-3xhh
