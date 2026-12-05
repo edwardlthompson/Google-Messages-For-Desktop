@@ -57,3 +57,13 @@ A Cursor planning agent should review these items and fold the useful ones into 
 **Tasks for the planning agent**
 
 - [ ] Add `"cross-spawn": ">=7.1.0"` to the existing `overrides` in electron/package.json and refresh the lockfile — 7.0.6 mangles backslash-terminated arguments passed through `cmd.exe` during Windows packaging, and every dependent asks for ^7.0.1 or ^7.0.6, so 7.1.x fits. Label: `[AGENT]` · Priority: P3 · https://github.com/advisories/GHSA-m6qr-m48x-3xhh
+
+## 2026-12-05
+
+**News and updates**
+
+- cross-spawn has a third Windows advisory ([GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f), CVE-2026-137197, high, Dec 4): the 7.1.0 batch-file escaping fix is skipped when the command contains quotes, spaces, `,`, `;` or `=` (for example `spawn('npm install', args)`, which runs `npm.cmd`), so `cmd.exe` can still run injected commands. Fixed in 7.1.1 / 6.0.8. electron/package-lock.json still has 7.0.6 (build tooling only), so yesterday's P3 override should target `>=7.1.1`, not `>=7.1.0`.
+
+**Tasks for the planning agent**
+
+- [ ] Use `"cross-spawn": ">=7.1.1"` (not >=7.1.0) when adding the override to electron/package.json, then refresh the lockfile — 7.1.0 still allows command injection through `cmd.exe` during Windows packaging when a command string has quotes or spaces. Label: `[AGENT]` · Priority: P3 · https://github.com/advisories/GHSA-w3gc-668g-rf8f
