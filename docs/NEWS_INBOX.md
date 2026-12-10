@@ -67,3 +67,13 @@ A Cursor planning agent should review these items and fold the useful ones into 
 **Tasks for the planning agent**
 
 - [ ] Use `"cross-spawn": ">=7.1.1"` (not >=7.1.0) when adding the override to electron/package.json, then refresh the lockfile — 7.1.0 still allows command injection through `cmd.exe` during Windows packaging when a command string has quotes or spaces. Label: `[AGENT]` · Priority: P3 · https://github.com/advisories/GHSA-w3gc-668g-rf8f
+
+## 2026-12-10
+
+**News and updates**
+
+- Electron [v45.7.0](https://github.com/electron/electron/releases/tag/v45.7.0) (Dec 9) backports security fixes from upstream ANGLE, Chromium, Dawn, ICU, Skia, V8 and WebRTC. The board's open P1 row still targets Electron 45.5.0 from electron 42.11.18; 45.7.0 is now the newest 45.x (Electron 46 goes stable Jan 5, 2027).
+
+**Tasks for the planning agent**
+
+- [ ] When working the open Electron upgrade row, go straight to 45.7.0 (or later 45.x) instead of 45.5.0 — 45.7.0 carries the latest Chromium/V8/Skia security backports, so stopping at 45.5.0 would leave known fixes out. Label: `[AGENT]` · Priority: P3 · https://github.com/electron/electron/releases/tag/v45.7.0
