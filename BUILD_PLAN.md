@@ -1,7 +1,7 @@
 # BUILD_PLAN — Google Messages for Desktop
 
 <!-- remaining-tally -->
-**Remaining:** AGENT 1 · AUTO 0 · HUMAN 0 · ADB 0 · **1 open**
+**Remaining:** AGENT 0 · AUTO 0 · HUMAN 0 · ADB 0 · **0 open**
 <!-- /remaining-tally -->
 
 Live board. Finished work: [`COMPLETED_TASKS.md`](COMPLETED_TASKS.md).
@@ -28,7 +28,7 @@ That command re-smokes **every** ✅ row: no errors or crashes, plus startup tim
 
 ## Product
 
-**Now:** product **1.12.0** @ `a8cd8dd` (`electron/`) · template **1.4.0**. F-009 signing ✅ locally (self-signed). Board: 1 open (Electron upgrade).
+**Now:** product **1.12.0** @ `a8cd8dd` (`electron/`) · template **1.4.0**. F-009 signing ✅ locally (self-signed). Electron upgraded to 45.5.0 (Chromium 156). Board: 0 open.
 
 > **Waiting HUMAN leftovers** archived in COMPLETED_TASKS.md @ `162d61d` (working tree).
 > **Sprint I — Template 1.4.0** archived in COMPLETED_TASKS.md @ `162d61d` (working tree).
@@ -63,7 +63,7 @@ Done on this board: **v1.11.1** · template **1.4.0**. Archive: `COMPLETED_TASKS
 Standing queue for This Computer. Rows: `🔲 [AGENT][LOCAL] … — scope: path`.
 
 <!-- local-agent-lane:begin -->
-- 🔲 [AGENT] Upgrade electron 42.11.18 to 45.5.0 — scope: electron/ (news P1, 2026-11-25) https://github.com/electron/electron/releases/tag/v45.5.0
+- ✅ [AGENT] Upgrade electron 42.11.18 to 45.5.0 — scope: electron/ (news P1, 2026-11-25) https://github.com/electron/electron/releases/tag/v45.5.0
 <!-- local-agent-lane:end -->
 
 ### Cloud agent (Cursor Cloud)

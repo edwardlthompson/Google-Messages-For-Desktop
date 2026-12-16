@@ -44,10 +44,9 @@ export function bindAutostart(): void {
       applyLinuxXdgAutostart(openAtLogin);
       return;
     }
-    app.setLoginItemSettings({
-      openAtLogin,
-      openAsHidden,
-    });
+    // Electron 44+ removed openAsHidden (macOS 12-only, now unsupported).
+    // Windows never used it; tray-start is handled by app startup logic.
+    app.setLoginItemSettings({ openAtLogin });
   };
   apply();
   settings.startWithOsEnabled.subscribe(apply);
