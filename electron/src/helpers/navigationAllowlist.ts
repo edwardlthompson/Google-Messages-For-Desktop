@@ -32,13 +32,19 @@ export function allowMainFrameNavigate(url: unknown): boolean {
   }
 }
 
+/**
+ * Links that leave the app (message links, support, mail) open in the default
+ * browser or mail client. Any HTTPS host is allowed for openExternal; the
+ * scheme check keeps javascript:, file:, and plain http: out. Issue #21: the
+ * old Google-only host list silently dropped most links inside messages.
+ * Main-frame navigation stays limited to Google hosts via allowMainFrameNavigate.
+ */
 export function allowOpenExternalUrl(url: unknown): boolean {
   if (typeof url !== "string" || !url) return false;
   try {
     const parsed = new URL(url);
     if (parsed.protocol === "mailto:") return true;
-    if (parsed.protocol !== "https:") return false;
-    return hostAllowed(parsed.hostname);
+    return parsed.protocol === "https:";
   } catch {
     return false;
   }

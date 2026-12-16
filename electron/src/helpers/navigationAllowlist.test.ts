@@ -29,4 +29,26 @@ describe("navigation allowlist", () => {
     assert.equal(allowContextLink("https://messages.google.com/u/0"), true);
     assert.equal(allowOpenExternalUrl("http://messages.google.com"), false);
   });
+
+  it("opens any HTTPS link externally (issue #21 message links)", () => {
+    assert.equal(allowOpenExternalUrl("https://example.com/article"), true);
+    assert.equal(
+      allowOpenExternalUrl("https://news.ycombinator.com/item?id=1"),
+      true
+    );
+    assert.equal(allowContextLink("https://example.org/"), true);
+  });
+
+  it("still blocks non-HTTPS and dangerous schemes for openExternal", () => {
+    assert.equal(allowOpenExternalUrl("http://example.com/"), false);
+    assert.equal(allowOpenExternalUrl("javascript:alert(1)"), false);
+    assert.equal(allowOpenExternalUrl("file:///C:/Windows/system.ini"), false);
+    assert.equal(allowOpenExternalUrl("not a url"), false);
+    assert.equal(allowOpenExternalUrl(""), false);
+  });
+
+  it("keeps main-frame navigation limited to Google hosts", () => {
+    assert.equal(allowMainFrameNavigate("https://example.com/"), false);
+    assert.equal(allowMainFrameNavigate("https://evil.example/"), false);
+  });
 });
