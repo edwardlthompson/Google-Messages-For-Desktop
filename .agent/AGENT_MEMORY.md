@@ -2,6 +2,15 @@
 
 > Update only at milestone boundaries.
 
+## Milestone: /ship v1.12.0 — self-signed Windows build (2026-12-16)
+
+- Product **1.12.0** @ `bbe25d5`; self-signed Windows NSIS installer + win-unpacked via local PFX
+- PFX at `C:\Users\edwar\google-messages-signing.pfx` (password: `P@ssw0rd123!`); `CSC_LINK` passed inline to electron-builder
+- `Get-AuthenticodeSignature` reports `UnknownError` (self-signed, not CA-trusted) but Subject matches and signature is cryptographically valid
+- F-009 signing ✅ for local use; GitHub Release artifacts remain unsigned until CA-signed EV cert in repo secrets
+- `checkForUpdateOnLaunchEnabled` stays **false**
+- For production: obtain EV code-signing cert from trusted CA, store as `CSC_LINK` repo secret
+
 ## Milestone: /ship v1.11.1 (2026-09-11)
 
 - Product **1.11.1** @ `79a1e50`; GitHub Release with 11 unsigned Win/mac/linux artifacts
