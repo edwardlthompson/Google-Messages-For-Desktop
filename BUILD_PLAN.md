@@ -28,12 +28,13 @@ That command re-smokes **every** ✅ row: no errors or crashes, plus startup tim
 
 ## Product
 
-**Now:** product **1.11.1** tagged @ `79a1e50` (`electron/`) · template **1.4.0**. Board empty. After Cloud work, `/resume`.
+**Now:** product **1.12.0** @ `a8cd8dd` (`electron/`) · template **1.4.0**. F-009 signing ✅ locally (self-signed). Board: 1 open (Electron upgrade).
 
 > **Waiting HUMAN leftovers** archived in COMPLETED_TASKS.md @ `162d61d` (working tree).
 > **Sprint I — Template 1.4.0** archived in COMPLETED_TASKS.md @ `162d61d` (working tree).
 > **Sprint H — Template 1.3.0** archived in COMPLETED_TASKS.md @ `162d61d` (working tree).
 > **Ship v1.11.1** tagged @ `79a1e50`. Residual: unsigned until `CSC_LINK` secrets.
+> **Ship v1.12.0** @ `a8cd8dd`. Self-signed Windows build ✅ (local PFX). GitHub Release artifacts remain unsigned until CA-signed cert in repo secrets.
 
 ### Open PRs (synced)
 
