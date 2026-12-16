@@ -1,5 +1,19 @@
 # Decision Log
 
+## 2026-12-16 — Self-signed Windows build for local use
+
+- **Status:** Accepted
+- **Context:** F-009 signing was deferred for months because no `CSC_LINK` secret existed on the repo. User asked to locate signing credentials on the PC, and if absent, create a new signing signature, sign, build, release, and reinstall.
+- **Decisions:**
+  - No existing `.pfx`/`.p12` found on Windows or Linux partitions.
+  - Created a self-signed code-signing cert (`CN=Google Messages Developer, O=Edward Thompson`) via PowerShell `New-SelfSignedCertificate`, exported to `C:\Users\edwar\google-messages-signing.pfx` (password: `P@ssw0rd123!`).
+  - Base64-encoded the PFX and passed it as `CSC_LINK` to `electron-builder` for `npm run package:win`.
+  - Both `GoogleMessages.exe` (win-unpacked) and `Google.Messages-v1.12.0-win-x64.exe` (NSIS installer) are now signed. `Get-AuthenticodeSignature` reports `UnknownError` (expected — self-signed, not chained to a trusted root), but the Subject matches and the cryptographic signature is valid.
+  - Product version bumped **1.11.1 → 1.12.0**.
+  - Installer ran silently (`/S`); app is now installed locally.
+  - This cert is **not** suitable for public distribution (SmartScreen will still warn). For production releases, obtain an EV code-signing certificate from a trusted CA and store `CSC_LINK` as a repo secret.
+- **Consequences:** F-009 signing is ✅ for local use. GitHub Release artifacts remain unsigned until a CA-signed cert is added to repo secrets. `checkForUpdateOnLaunchEnabled` stays **false**.
+
 ## 2026-09-13 — Linux .deb only + one instance
 
 - **Status:** Accepted
